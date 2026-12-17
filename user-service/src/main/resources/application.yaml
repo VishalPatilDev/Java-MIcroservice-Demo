@@ -26,5 +26,16 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
 
 
+# Kafka Consumer Configuration
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: user-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+
 server:
   port: 8081

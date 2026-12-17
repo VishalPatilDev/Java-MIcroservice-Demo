@@ -3,11 +3,13 @@ package com.techpulse.orderservice.service;
 import com.techpulse.orderservice.dto.ApiResponse;
 import com.techpulse.orderservice.dto.ProductDto;
 import com.techpulse.orderservice.dto.UserDto;
+import com.techpulse.orderservice.dto.event.OrderCreatedEvent;
 import com.techpulse.orderservice.dto.req.OrderReq;
 import com.techpulse.orderservice.dto.res.OrderRes;
 import com.techpulse.orderservice.exception.RemoteServiceUnavailableException;
 import com.techpulse.orderservice.fiegn.ProductClient;
 import com.techpulse.orderservice.fiegn.UserClient;
+import com.techpulse.orderservice.kafka.OrderProducer;
 import com.techpulse.orderservice.mapper.OrderMapper;
 import com.techpulse.orderservice.model.Order;
 import com.techpulse.orderservice.repository.OrderRepository;
@@ -25,12 +27,23 @@ public class OrderService {
     private final OrderMapper mapper;
     private final UserClient userClient;
     private final ProductClient productClient;
+    private final OrderProducer orderProducer;
 
     public OrderRes createOrder(Long user_id, Long product_id) {
         UserDto user = getUser(user_id);
         ProductDto product = getProduct(product_id);
         Order o =  mapper.toOrder(user_id,product_id);
         Order order = orderRepository.save(o);
+
+        //Kafka
+        OrderCreatedEvent orderCreatedEvent = OrderCreatedEvent.builder().order_id(order.getId())
+                .user_id(order.getUser_id())
+                .product_id(order.getProduct_id())
+                .message("Order Created Successully")
+                        .build();
+
+        //Send Event to Kafka
+        orderProducer.sendOrderEvent(orderCreatedEvent);
         return OrderRes.builder().id(order.getId()).userDto(user).productDto(product).build();
     }
 
@@ -49,7 +62,7 @@ public class OrderService {
 
     public ProductDto productFallback(Long product_id, Throwable exception){
         throw new RemoteServiceUnavailableException(
-                "User Service is currently unavailable",
+                "Product Service is currently unavailable",
                 exception
         );
     }
