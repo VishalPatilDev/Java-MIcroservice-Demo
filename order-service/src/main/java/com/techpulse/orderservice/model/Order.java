@@ -17,4 +17,7 @@ public class Order {
     private Long id;
     private Long userId;
     private Long productId;
+
+    @Enumerated(EnumType.STRING)
+    private OrderStatus orderStatus;
 }

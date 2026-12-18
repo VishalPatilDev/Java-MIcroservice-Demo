@@ -1,7 +1,9 @@
 package com.techpulse.productservice.service;
 
+import com.techpulse.productservice.dto.event.ProductEvent;
 import com.techpulse.productservice.dto.req.ProductReq;
 import com.techpulse.productservice.dto.res.ProductRes;
+import com.techpulse.productservice.kafka.ProductProducer;
 import com.techpulse.productservice.mapper.ProductMapper;
 import com.techpulse.productservice.model.Product;
 import com.techpulse.productservice.repository.ProductRepository;
@@ -16,6 +18,7 @@ public class ProductService {
 
     private final ProductRepository productRepository;
     private final ProductMapper mapper;
+    private final ProductProducer productProducer;
 
     public ProductRes createProduct(ProductReq productReq) {
         Product product = mapper.toProduct(productReq);
