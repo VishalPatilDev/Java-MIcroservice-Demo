@@ -17,13 +17,13 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<OrderRes>> createOrder(@RequestParam Long user_id,
-                                                             @RequestParam Long product_id){
+    public ResponseEntity<ApiResponse<OrderRes>> createOrder(@RequestParam Long userId,
+                                                             @RequestParam Long productId){
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Order Created",orderService.createOrder(user_id, product_id)));
+                .body(ApiResponse.success("Order Created",orderService.createOrder(userId, productId)));
     }
     @GetMapping
-    public ResponseEntity<?> greet(){
+    public ResponseEntity<ApiResponse<String>> greet(){
         return ResponseEntity.status(HttpStatus.OK)
                 .body(ApiResponse.success("healthy",null));
     }

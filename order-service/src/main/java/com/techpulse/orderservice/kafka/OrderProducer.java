@@ -17,7 +17,7 @@ public class OrderProducer {
     public void sendOrderEvent(OrderCreatedEvent event){
         try{
             String message = objectMapper.writeValueAsString(event);
-            kafkaTemplate.send("order-created", event.getOrder_id().toString(), message);
+            kafkaTemplate.send("order-created", event.getOrderId().toString(), message);
             log.info("order-created Event Produced by order-service !!");
         }catch(Exception ex){
             throw new RuntimeException("Unable to Serialize Order Event",ex);

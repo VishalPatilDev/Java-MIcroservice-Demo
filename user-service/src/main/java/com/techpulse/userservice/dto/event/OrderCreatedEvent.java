@@ -8,8 +8,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class OrderCreatedEvent {
-    private Long order_id;
-    private Long user_id;
-    private Long product_id;
+    private Long orderId;
+    private Long userId;
+    private Long productId;
     private String message;
 }

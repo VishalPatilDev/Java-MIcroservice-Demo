@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class OrderMapper {
 
-    public Order toOrder(Long user_id, Long product_id){
-        return Order.builder().user_id(user_id).product_id(product_id).build();
+    public Order toOrder(Long userId, Long productId){
+        return Order.builder().userId(userId).productId(productId).build();
     }
 
 

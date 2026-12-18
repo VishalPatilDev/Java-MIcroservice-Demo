@@ -20,8 +20,7 @@ public class OrderConsumer {
     public void consumeOrderEvent(String message){
         try{
             OrderCreatedEvent event = objectMapper.readValue(message, OrderCreatedEvent.class);
-            System.out.println("Kafka Event Received!");
-            log.info("Kafka Event Consumed with message : "+message);
+            log.info("Kafka Event Consumed with message : {}", event);
         }catch(Exception ex){
             throw new RuntimeException("Error processing order event",ex);
         }

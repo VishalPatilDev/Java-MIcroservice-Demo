@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class OrderReq {
-    private Long user_id;
-    private Long product_id;
+    private Long userId;
+    private Long productId;
 }
