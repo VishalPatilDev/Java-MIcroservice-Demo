@@ -9,7 +9,20 @@
     <groupId>com.techpulse</groupId>
     <artifactId>microservice-demo-project</artifactId>
     <version>1.0.0</version>
+
     <packaging>pom</packaging>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <sonar.organization>vishalpatildev</sonar.organization>
+        <sonar.projectKey>VishalPatilDev_Java-MIcroservice-Demo</sonar.projectKey>
+
+        <sonar.coverage.jacoco.xmlReportPaths>
+            ${maven.multiModuleProjectDirectory}/*/target/site/jacoco/jacoco.xml
+        </sonar.coverage.jacoco.xmlReportPaths>
+    </properties>
 
     <modules>
         <module>Api</module>
